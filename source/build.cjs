@@ -188,7 +188,7 @@ document.querySelectorAll('[data-stars]').forEach(g=>{const d=g.dataset.stars.sp
     const isIndex = file === 'index.html';
     const nav = NAV.map(([h, x]) => `<a href="${h}"${active === h ? ' aria-current="page"' : ''}>${x}</a>`).join('');
     const ctaBtn = cta || '<a class="btn go" href="communities.html">Find your community</a>';
-    const draftBar = prod ? '' : '<div class="draft" role="region" aria-label="Draft notes"><span>Draft 4, not live yet</span><a href="logos.html">See the logo and icon options</a></div>\n';
+    const draftBar = prod ? '' : '<div class="draft" role="region" aria-label="Draft notes"><span>Draft, matches the live site</span><a href="logos.html">See the logo and icon options</a></div>\n';
     const url = SITE + '/' + (isIndex ? '' : file.replace('.html', ''));
     const meta = prod
       ? `<meta name="description" content="${DESC[file]}">\n<link rel="canonical" href="${url}">\n<meta property="og:type" content="website"><meta property="og:site_name" content="AWKRD GAMING"><meta property="og:title" content="${title}"><meta property="og:description" content="${DESC[file]}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#050505">`
@@ -274,7 +274,8 @@ ${LAUNCH}</div></section>
 <article class="member small"><div class="photo">${SIL}<span>Photo coming soon</span></div><div>
 <div class="mname"><h2>Angelina</h2></div><span class="role pu">Community &amp; Creative Lead</span>
 <div class="tags"><span class="chip">Runs the community</span><span class="chip">Hunts and streams with Casey</span><span class="chip">Creative and content</span></div>
-<p class="bio">Bio coming soon.</p></div></article></div></section>` });
+<p class="bio">Angelina keeps the AWKRD community running and helps shape everything we put out. By day she works in data and AI, and she brings years of hands-on video editing and content creation to the crew's clips and videos. Off the clock she's usually hunting ghosts in Phasmophobia, surviving Dead by Daylight or dropping into Fortnite. If it's a horror game, she's in.</p>
+<div class="mfacts"><div class="mfact"><b>Playing</b><span>Phasmophobia, Dead by Daylight, Fortnite</span></div><div class="mfact"><b>Day job</b><span>Data and AI</span></div><div class="mfact"><b>Skills</b><span>Video editing and content creation</span></div></div></div></article></div></section>` });
 
   page({ file: 'logos.html', title: 'Logo and icon | AWKRD GAMING', search: 'Draft-only page for AWKRD GAMING branding: the chosen block-letter wordmark in neon green with a purple shadow, shown on black and purple, plus three round icon options (a name badge, an A mark and an AG mark) previewed in a Discord server list, as an app icon and in a browser tab.', body: `
 <section class="band phead"><div class="wrap"><h1>Logo and icon</h1><p class="lede">The logo is option 1 from the last draft, now with a straight K. Below it are three icons for the round spots, like your Discord server picture and the app. Pick the one you like and I'll make the final files.</p></div></section>
