@@ -178,52 +178,62 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .endcta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;background:#0a0f1b;border:1px solid #2b3a57;border-radius:24px;padding:clamp(24px,4vw,48px)}
 .endart{position:relative;aspect-ratio:400/240;border-radius:16px;overflow:hidden}
 .endart svg{position:absolute;inset:0;width:100%;height:100%}
-.phasmo .agrid{margin-top:44px}
-.phasmo .acard{background:#0f1626;border-color:#22304d}
 @media(max-width:820px){.who,.endcta{grid-template-columns:minmax(0,1fr)}}
-/* phasmophobia page */
-.phasmo{--paper:#ece3cf;--paper2:#f6efdf;--ink2:#2a2117;--pen:#b3261e;--torch:#ffe7a3;background:#070b14}
-.ph-hero{position:relative;min-height:min(88svh,820px);display:grid;align-items:end;overflow:hidden;background:#070b14}
-.ph-hero>svg{position:absolute;inset:0;width:100%;height:100%}
-.ph-text{position:relative;padding-bottom:clamp(40px,6vw,80px);padding-top:140px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.ph-hero h1{font-size:clamp(64px,9.6vw,150px);line-height:.84}
-.ph-hero h1 span{display:block;font-size:.4em;color:var(--green);letter-spacing:.03em;line-height:1}
-.ph-hero p{font-size:clamp(17px,1.8vw,21px);color:#dbe4f5;max-width:40ch;margin-top:14px}
-.ph-hero .chips{margin-top:18px}
-.ph-hero .chip{background:rgba(7,11,20,.75);border-color:#33456a;color:#e9f1ff}
-.ph-hero .chip.age{background:#c62828;border-color:#c62828}
-.beam{animation:flicker 7s infinite}
-@keyframes flicker{0%,46%,53%,100%{opacity:1}47%{opacity:.25}48%{opacity:.9}50%{opacity:.15}51%{opacity:1}}
-.paper{background-color:var(--paper);color:var(--ink2);background-image:repeating-linear-gradient(transparent 0 31px,rgba(42,33,23,.08) 31px 32px)}
-.paper h2{font-family:"Special Elite","Courier New",monospace;font-size:clamp(34px,4.2vw,54px);line-height:1.02;letter-spacing:-.01em}
-.paper .lede{color:#5b4c38}
-.note{font-family:Caveat,"Comic Sans MS",cursive;font-weight:700;color:var(--pen);font-size:26px;line-height:1.1}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px}
-.fact{border-top:3px solid var(--ink2);padding-top:12px}
-.fact b{display:block;font-family:"Special Elite",monospace;font-weight:400;font-size:15px;color:#6d5d47}
-.fact span{display:block;font-weight:800;font-size:18px;line-height:1.3;margin-top:4px}
+/* phasmophobia page: matches the Phasmo Discord banner and icon */
+.phasmo{--char:#0c0c0d;--char2:#151516;--edge:#2c2c2f;--bone:#ece7dc;--ash:#a9a49b;--blood:#a8121a;--blood2:#e0262f;background:var(--char);color:var(--bone)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.phasmo h2,.phasmo h3{font-family:Creepster,Impact,sans-serif;font-weight:400;letter-spacing:.04em;color:var(--bone);line-height:1}
+.phasmo h2{font-size:clamp(46px,5.8vw,80px)}
+.phasmo h3{font-size:32px}
+.phasmo .lede{color:var(--ash)}
+.tw{font-family:"Special Elite","Courier New",monospace;color:var(--blood2);text-transform:uppercase;letter-spacing:.3em;font-size:15px;line-height:1.4}
+.tw.sm{font-size:13px;letter-spacing:.22em}
+.brick{background-color:#0f0f10;background-image:radial-gradient(90% 120% at 50% 0%,transparent 40%,rgba(0,0,0,.7)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cg fill='%23fff' fill-opacity='.035'%3E%3Crect x='2' y='2' width='56' height='26'/%3E%3Crect x='62' y='2' width='56' height='26'/%3E%3Crect x='-28' y='32' width='56' height='26'/%3E%3Crect x='32' y='32' width='56' height='26'/%3E%3Crect x='92' y='32' width='56' height='26'/%3E%3C/g%3E%3C/svg%3E")}
+.ph-hero{position:relative;background:#000}
+.ph-banner{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 72px);overflow:hidden}
+.ph-banner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph-banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,#0f0f10)}
+.ph-intro{padding-top:clamp(24px,3vw,44px)}
+.ph-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ph-intro .big{font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.25;max-width:30ch;margin-top:12px}
+.ph-intro .chips{margin-top:20px}
+.dossier{margin:0;background:rgba(0,0,0,.6);border:1px solid var(--edge);border-radius:6px;padding:clamp(20px,2.4vw,28px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}
+.dossier dt{font-size:12px;letter-spacing:.24em}
+.dossier dd{margin:4px 0 0;font-weight:800;font-size:18px;line-height:1.3}
+.phasmo .btn.go{background:var(--blood);color:#fff}
+.phasmo .btn.go:hover{background:var(--blood2)}
+.phasmo .btn.cream{background:var(--bone);color:#0c0c0d}
+.phasmo .btn.ink{background:transparent;color:var(--bone);border-color:#4a4a4e}
+.phasmo .btn.ink:hover{border-color:var(--bone)}
+.phasmo .chip{background:#111;border-color:#3a3a3e;color:var(--bone)}
+.phasmo .chip.age,.phasmo .chip.hot{background:var(--blood);border-color:var(--blood);color:#fff}
 .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
-.pcard{background:var(--paper2);border:2px solid var(--ink2);border-radius:6px;padding:24px;box-shadow:6px 6px 0 var(--ink2);display:grid;gap:12px;align-content:start}
-.pcard h3{font-family:"Special Elite",monospace;font-size:28px;line-height:1.1}
-.pcard p{color:#4a3d2c}
-.pcard .note{color:var(--pen)}
+.pcard{background:var(--char2);border:1px solid var(--edge);border-radius:6px;padding:26px;display:grid;gap:12px;align-content:start}
+.pcard p{color:var(--ash)}
+.pcard p.tw{color:var(--blood2)}
 .pcard .btn{justify-self:start;margin-top:6px}
-.ink{background:var(--ink2);color:var(--paper)}
-.night{background:linear-gradient(180deg,#070b14,#0d1424 50%,#070b14)}
-.night .lede,.phasmo .jband .lede,.ph-cta .lede{color:#b9c4da}
 .vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .vhs{position:relative;padding-bottom:64px}
-.vhs svg{width:100%;height:auto;display:block}
-.stamp{position:absolute;right:8%;bottom:4px;transform:rotate(-9deg);border:4px solid #ff5a4f;color:#ff5a4f;font-family:"Special Elite",monospace;font-size:clamp(18px,2.2vw,26px);padding:6px 14px;border-radius:8px;background:rgba(7,11,20,.75);white-space:nowrap}
+.vhs svg{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.15) brightness(.9)}
+.stamp{position:absolute;right:8%;bottom:4px;transform:rotate(-9deg);border:4px solid var(--blood2);color:var(--blood2);font-family:"Special Elite",monospace;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(16px,2vw,22px);padding:6px 14px;border-radius:6px;background:rgba(0,0,0,.8);white-space:nowrap}
+.ph-journal{background:var(--char2);border-block:1px solid #1f1f22}
+.phasmo .agrid{margin-top:44px}
+.phasmo .acard{background:var(--char);border-color:var(--edge)}
+.phasmo .acard b{color:var(--bone)}
+.phasmo .acard span,.phasmo .jband .lede,.phasmo .fine{color:var(--ash)}
 .rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
-.rlist{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.rlist li{background:var(--paper2);border:2px solid var(--ink2);border-radius:6px;padding:16px 20px;font-size:20px;font-weight:800;box-shadow:5px 5px 0 var(--ink2)}
-.rlist li span{display:block;font-weight:500;font-size:16px;color:#5b4c38;margin-top:2px}
-.bigstamp{display:inline-block;margin-top:28px;border:5px solid var(--pen);color:var(--pen);font-family:"Special Elite",monospace;font-size:clamp(48px,6vw,76px);line-height:1;padding:8px 20px;border-radius:10px;transform:rotate(-7deg)}
-.ph-cta{background:radial-gradient(120% 140% at 85% 0%,#1b2b4d 0%,#070b14 60%)}
-.ph-cta h2{color:var(--torch)}
-@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid,.vgrid,.rules{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.ph-hero{min-height:0;display:block}.ph-hero>svg{position:relative;inset:auto;height:300px;display:block}.ph-text{padding-top:0;margin-top:-56px}}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rlist li{background:rgba(0,0,0,.6);border:1px solid var(--edge);border-left:4px solid var(--blood);border-radius:4px;padding:16px 20px;font-size:20px;font-weight:800}
+.rlist li span{display:block;font-weight:500;font-size:16px;color:var(--ash);margin-top:2px}
+.bigstamp{display:inline-block;margin-top:28px;border:5px solid var(--blood2);color:var(--blood2);font-family:"Special Elite",monospace;font-size:clamp(48px,6vw,76px);line-height:1;padding:8px 20px;border-radius:8px;transform:rotate(-7deg)}
+.ph-cta{background:radial-gradient(70% 90% at 25% 50%,#1b1b1d 0%,#000 75%)}
+.ph-ctagrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ph-door{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--edge)}
+.ph-door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph-cta .tw{margin-top:10px}
+.ph-cta .lede{margin-top:10px}
+@media(max-width:900px){.ph-split,.pgrid,.vgrid,.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.ph-ctagrid{grid-template-columns:minmax(0,1fr)}.ph-door{max-width:260px}.dossier{grid-template-columns:minmax(0,1fr)}}
 /* apps */
 .agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
 .acard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:8px;align-content:start}

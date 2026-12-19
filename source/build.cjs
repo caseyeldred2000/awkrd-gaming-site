@@ -166,9 +166,10 @@ async function measure(id, g) {
 const sync=()=>document.querySelectorAll('button[data-icon]').forEach(b=>{const on=b.dataset.icon===r.dataset.icon;b.setAttribute('aria-pressed',String(on));b.textContent=on?'Picked':'Pick this one';});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-icon]');if(!b)return;r.dataset.icon=b.dataset.icon;try{localStorage.setItem('awkrd-icon',b.dataset.icon)}catch(e){}sync();});sync();
 const mb=document.getElementById('menuBtn'),mp=document.getElementById('menu');if(mb&&mp)mb.addEventListener('click',()=>{const o=mp.hidden;mp.hidden=!o;mb.setAttribute('aria-expanded',String(o));});
-document.querySelectorAll('[data-stars]').forEach(g=>{const d=g.dataset.stars.split('x').map(Number);let s=11;const rn=()=>(s=s*16807%2147483647)/2147483647;let o='';for(let i=0;i<110;i++)o+='<circle cx="'+(rn()*d[0]).toFixed(0)+'" cy="'+(rn()*d[1]).toFixed(0)+'" r="'+(rn()*1.6+.4).toFixed(1)+'" opacity="'+(rn()*.6+.3).toFixed(2)+'"/>';g.innerHTML=o;});}`;
+document.querySelectorAll('[data-stars]').forEach(g=>{const d=g.dataset.stars.split('x').map(Number);let s=11;const rn=()=>(s=s*16807%2147483647)/2147483647;let o='';for(let i=0;i<110;i++)o+='<circle cx="'+(rn()*d[0]).toFixed(0)+'" cy="'+(rn()*d[1]).toFixed(0)+'" r="'+(rn()*1.6+.4).toFixed(1)+'" opacity="'+(rn()*.6+.3).toFixed(2)+'"/>';g.innerHTML=o;});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause();});}`;
 
-  const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Inter:wght@400;600;700;800;900&family=Special+Elite&display=swap" rel="stylesheet">';
+  const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Inter:wght@400;600;700;800;900&family=Special+Elite&family=Creepster&display=swap" rel="stylesheet">';
   const BASE = fs.readFileSync(__dirname + '/site.css', 'utf8');
 
   const DESC = {
@@ -232,20 +233,21 @@ ${LAUNCH}</div></section>
 <div class="step">${IC.chat}<h3>Join its Discord</h3><p>Each community has its own server, its own rules and its own people.</p></div>
 <div class="step">${IC.cal}<h3>Show up and play</h3><p>Game nights are announced in each server. Join in whenever you can.</p></div></div></div></section>` });
 
-  page({ file: 'phasmophobia.html', title: 'Phasmophobia | AWKRD GAMING', search: 'AWKRD Phasmophobia community page with a drawn haunted farmhouse at night, 18+ only, PC, Xbox and PlayStation. Buttons to join the Phasmo Discord and get the free Phasmo Journal app, hunt nights, clip sharing, Funny Moments videos coming soon, the Phasmo Journal app with its features, and house rules on journal paper.', cta: `<a class="btn go" href="${DISCORD}">Join Phasmo Discord</a>`, body: `<div class="phasmo">
-<section class="ph-hero">${NIGHT}<div class="ph-text"><div class="wrap">
-<h1><span>AWKRD</span>Phasmophobia</h1><p>Co-op ghost hunts with a chill crew. Any difficulty, any skill level.</p>
+  page({ file: 'phasmophobia.html', title: 'Phasmophobia | AWKRD GAMING', search: 'AWKRD Phasmophobia community page styled like its Discord banner: a dark brick haunted house front with an arched door, white horror lettering and red typewriter text. 18+ only, PC, Xbox and PlayStation. Buttons to join the Phasmo Discord and get the free Phasmo Journal app, hunt nights, clip sharing, Funny Moments videos coming soon, the app features and house rules.', cta: `<a class="btn go" href="${DISCORD}">Join Phasmo Discord</a>`, body: `<div class="phasmo">
+<section class="ph-hero"><h1 class="sr">AWKRD GAMING Phasmophobia community</h1><div class="ph-banner"><video autoplay muted loop playsinline preload="auto" poster="media/ph-banner.jpg" aria-hidden="true"><source src="media/ph-banner.mp4" type="video/mp4"></video></div></section>
+<section class="band brick ph-intro"><div class="wrap ph-split"><div>
+<p class="tw">Phasmophobia community</p><p class="big">Co-op ghost hunts with a chill crew. Any difficulty, any skill level.</p>
 <div class="chips"><span class="chip age">18+ only</span><span class="chip">PC</span><span class="chip">Xbox</span><span class="chip">PlayStation</span><span class="chip">Crossplay</span></div>
-<div class="btns"><a class="btn go" href="${DISCORD}">Join the Phasmo Discord</a><a class="btn cream" href="#journal">Get Phasmo Journal</a></div></div></div></section>
-<section class="band paper"><div class="wrap"><h2>The community</h2><p class="lede">A chill group of adults who play Phasmophobia together. New hunters are always welcome.</p>
-<div class="facts"><div class="fact"><b>Where</b><span>Our Phasmophobia Discord</span></div><div class="fact"><b>Who</b><span>Adults 18+ who play for fun</span></div><div class="fact"><b>Platforms</b><span>PC, Xbox and PlayStation</span></div><div class="fact"><b>Hunt nights</b><span>Announced in the Discord</span></div></div>
+<div class="btns"><a class="btn go" href="${DISCORD}">Join the Phasmo Discord</a><a class="btn cream" href="#journal">Get Phasmo Journal</a></div></div>
+<dl class="dossier"><div><dt class="tw">Where</dt><dd>Our Phasmophobia Discord</dd></div><div><dt class="tw">Who</dt><dd>Adults 18+ who play for fun</dd></div><div><dt class="tw">Platforms</dt><dd>PC, Xbox and PlayStation</dd></div><div><dt class="tw">Hunt nights</dt><dd>Announced in the Discord</dd></div></dl></div></section>
+<section class="band"><div class="wrap"><h2>The community</h2><p class="lede">A chill group of adults who play Phasmophobia together. New hunters are always welcome.</p>
 <div class="pgrid">
-<div class="pcard"><h3>Hunt nights</h3><p>We play together on nights we announce in the Discord.</p><p class="note">turn on Discord notifications</p><a class="btn ink" href="${DISCORD}">Join the Discord</a></div>
-<div class="pcard"><h3>Share your clips</h3><p>Got a great moment? Post it in the #clips channel on the Discord.</p><p class="note">funny, scary or both</p><a class="btn ink" href="${DISCORD}">Post a clip</a></div>
-<div class="pcard"><h3>New to the game?</h3><p>Everyone's welcome, whatever your skill level. Phasmo Journal can help you learn the basics.</p><p class="note">all skill levels welcome</p><a class="btn ink" href="#journal">See the app</a></div></div></div></section>
-<section class="band night"><div class="wrap vgrid"><div class="vhs">${VHS}<span class="stamp">Coming soon</span></div>
+<div class="pcard"><h3>Hunt nights</h3><p>We play together on nights we announce in the Discord.</p><p class="tw sm">Turn on notifications</p><a class="btn ink" href="${DISCORD}">Join the Discord</a></div>
+<div class="pcard"><h3>Share your clips</h3><p>Got a great moment? Post it in the #clips channel on the Discord.</p><p class="tw sm">Funny, scary or both</p><a class="btn ink" href="${DISCORD}">Post a clip</a></div>
+<div class="pcard"><h3>New to the game?</h3><p>Everyone's welcome, whatever your skill level. Phasmo Journal can help you learn the basics.</p><p class="tw sm">All skill levels</p><a class="btn ink" href="#journal">See the app</a></div></div></div></section>
+<section class="band brick"><div class="wrap vgrid"><div class="vhs">${VHS}<span class="stamp">Coming soon</span></div>
 <div><h2>Funny Moments</h2><p class="lede">Highlights from our sessions, cut into episodes. New edits are coming soon.</p><div class="btns"><a class="btn line" href="${DISCORD}">Get updates in the Discord</a></div></div></div></section>
-<section class="band" id="journal" style="background:#0A0F1B"><div class="wrap"><div class="jband"><div>
+<section class="band ph-journal" id="journal"><div class="wrap"><div class="jband"><div>
 <div class="chips"><span class="chip hot">Free</span><span class="chip">iPhone</span><span class="chip">iPad</span><span class="chip">Web</span></div>
 <h2 style="margin-top:16px">Phasmo Journal</h2><p class="lede">Our free companion app for Phasmophobia. Tick the evidence you find and it crosses off every ghost it can't be, then shows you exactly why each one is out.</p>
 <div class="btns"><a class="btn go" href="${APPSTORE}">Download on the App Store</a><a class="btn line" href="${JOURNAL}">Use it on the web</a></div>
@@ -258,9 +260,10 @@ ${LAUNCH}</div></section>
 <div class="acard"><b>Gear, controls and cursed objects</b><span>Step-by-step for every tool, with the right buttons for PC, Xbox or PlayStation.</span></div>
 <div class="acard"><b>Squad rooms</b><span>Share one live journal with your team. Jump in as a guest, no email needed.</span></div></div>
 <p class="fine">Works offline. No ads. No tracking. Phasmo Journal is an unofficial fan-made app and isn't affiliated with Kinetic Games.</p></div></section>
-<section class="band paper" id="rules"><div class="wrap rules"><div><h2>House rules</h2><p class="lede">Keep it simple.</p><span class="bigstamp">18+</span></div>
+<section class="band brick" id="rules"><div class="wrap rules"><div><h2>House rules</h2><p class="lede">Keep it simple.</p><span class="bigstamp">18+</span></div>
 <ol class="rlist"><li>18+ only. No minors or children.<span>If you're under 18, this isn't the server for you.</span></li><li>Use common sense.<span>Treat people the way you would in real life.</span></li><li>Be respectful.<span>Everyone's here to have a good time.</span></li></ol></div></section>
-<section class="band ph-cta"><div class="wrap"><h2>Ready to hunt?</h2><p class="lede">Join the Discord and grab the free app.</p><div class="btns"><a class="btn go" href="${DISCORD}">Join the Phasmo Discord</a><a class="btn cream" href="${APPSTORE}">Get Phasmo Journal</a></div></div></section></div>` });
+<section class="band ph-cta"><div class="wrap ph-ctagrid"><div class="ph-door"><video autoplay muted loop playsinline preload="metadata" poster="media/ph-icon.jpg" aria-hidden="true"><source src="media/ph-icon.mp4" type="video/mp4"></video></div>
+<div><h2>Ready to hunt?</h2><p class="tw">AWKRD GAMING</p><p class="lede">Join the Discord and grab the free app.</p><div class="btns"><a class="btn go" href="${DISCORD}">Join the Phasmo Discord</a><a class="btn cream" href="${APPSTORE}">Get Phasmo Journal</a></div></div></div></section></div>` });
 
   const SOC = [['TikTok', '@lilcaseytiktok', 'https://www.tiktok.com/@lilcaseytiktok'], ['YouTube', '@LiLCaseyGaming', 'https://www.youtube.com/@LiLCaseyGaming'], ['Twitch', 'lilcaseyttv', 'https://www.twitch.tv/lilcaseyttv'], ['Kick', 'lilcaseyttv', 'https://kick.com/lilcaseyttv'], ['Instagram', 'lilcaseygaming', 'https://www.instagram.com/lilcaseygaming'], ['Facebook', 'lilcaseygaming', 'https://www.facebook.com/lilcaseygaming']];
   page({ file: 'team.html', title: 'Meet the team | AWKRD GAMING', search: 'Meet the team page for AWKRD GAMING with profile cards for Casey, the founder, and Angelina, Community and Creative Lead, with photo placeholders, bios, games played and LiL Casey social links.', active: 'team.html', body: `
@@ -293,6 +296,7 @@ ${LAUNCH}</div></section>
   // live-site extras: browser-tab icon, home-screen icon, share preview image, Vercel settings
   fs.writeFileSync(DIST + '/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${iconA()}</svg>`);
   fs.writeFileSync(DIST + '/vercel.json', JSON.stringify({ cleanUrls: true }, null, 2) + '\n');
+  for (const d of [OUT + '/media', DIST + '/media']) { fs.mkdirSync(d, { recursive: true }); for (const f of fs.readdirSync(__dirname + '/ph-media')) fs.copyFileSync(__dirname + '/ph-media/' + f, d + '/' + f); }
   fs.writeFileSync(DIST + '/robots.txt', 'User-agent: *\nAllow: /\n');
   const FSRC = __dirname + '/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2';
   const tmp = __dirname + '/.render.html';
